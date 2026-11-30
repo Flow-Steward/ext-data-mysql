@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.18 - 2026-11-30
+
+- Rebuild both Linux native payloads with github.com/go-sql-driver/mysql v1.11.0 for updated authentication and server packet validation.
+- The bundled driver now supports MySQL 8.0 and later and MariaDB 10.11 and later.
+
 ## 1.3.17 - 2026-11-26
 
 - Rebuild both Linux native payloads with the Gorilla WebSocket fix for GHSA-w67g-5rqw-f597.

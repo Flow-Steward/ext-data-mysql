@@ -1,5 +1,5 @@
 diff --git a/go.mod b/go.mod
-index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61f82c4ea3 100644
+index b59bad092f509a3a96270f963fe1862098f38c65..ca8069b0a8994adedf2bc6a9ac3eee39e08f9372 100644
 --- a/go.mod
 +++ b/go.mod
 @@ -1,14 +1,12 @@
@@ -43,7 +43,7 @@ index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61
  	github.com/go-goquery/goquery v1.0.1
  	github.com/go-playground/validator/v10 v10.30.6
 -	github.com/go-sql-driver/mysql v1.10.1
-+	github.com/go-sql-driver/mysql v1.10.2
++	github.com/go-sql-driver/mysql v1.11.0
  	github.com/goccy/go-yaml v1.19.2
  	github.com/gocql/gocql v1.17.3
  	github.com/godror/godror v0.52.0
@@ -285,7 +285,7 @@ index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61
  	gopkg.in/ini.v1 v1.67.0 // indirect
  	modernc.org/libc v1.80.1 // indirect
 diff --git a/go.sum b/go.sum
-index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..f6047de972878677693edfb5efc6c4e31940cd38 100644
+index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..bdb1f94cefbc3a3b9dd10a4e465f13b7410ae2d8 100644
 --- a/go.sum
 +++ b/go.sum
 @@ -1,14 +1,25 @@
@@ -625,8 +625,8 @@ index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..f6047de972878677693edfb5efc6c4e3
  github.com/go-sql-driver/mysql v1.8.1/go.mod h1:wEBSXgmK//2ZFJyE+qWnIsVGmvmEKlqwuVSjsCm7DZg=
  github.com/go-sql-driver/mysql v1.10.1 h1:arlSnNLq6a5yxGxV7qg9lF4j0C+KwD6NbQyKr9QL6ME=
  github.com/go-sql-driver/mysql v1.10.1/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
-+github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
-+github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
++github.com/go-sql-driver/mysql v1.11.0 h1:0dFnuu2mR7g+8Smo/rL18y1WnTLgVrHttzSahf20Gb4=
++github.com/go-sql-driver/mysql v1.11.0/go.mod h1:evJsoGjlO/9BFsnfXyjtluDYb3OSGzPNOnUaBl/2Dao=
 +github.com/go-viper/mapstructure/v2 v2.4.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
  github.com/goccy/go-json v0.10.5 h1:Fq85nIqj+gXn/S5ahsiTlK3TmC85qgirsdTP/+DeaC4=
  github.com/goccy/go-json v0.10.5/go.mod h1:oq7eo15ShAhp70Anwd5lgX2pLfOS3QCiwU/PULtXL6M=
