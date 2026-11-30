@@ -10,7 +10,7 @@ Direct MySQL and MariaDB connections need a host, database, user and password. T
 
 Supports profiles: `mysql`, `mariadb`, `cloud-sql-mysql`. Read-only datasets support schema inspection, validation, bounded previews and saved-query execution. Workflows support one bound INSERT, UPDATE or DELETE, with project connection references and durable effect claims. No triggers or DDL are exposed.
 
-Direct MySQL and MariaDB connections use host, port, database and user, with password in project secrets. Cloud SQL for MySQL uses Google project, region, instance and IP-type settings. Its managed authentication can use inherited application-default credentials, with optional database user/password settings. The pinned definitions under `scripts/upstream-prebuilts/` document exact environment names and defaults.
+The bundled driver supports MySQL 8.0 and later and MariaDB 10.11 and later. Direct MySQL and MariaDB connections use host, port, database and user, with password in project secrets. Cloud SQL for MySQL uses Google project, region, instance and IP-type settings. Its managed authentication can use inherited application-default credentials, with optional database user/password settings. The pinned definitions under `scripts/upstream-prebuilts/` document exact environment names and defaults.
 
 SQL is a deliberately strict subset: raw backslashes and dollar characters are rejected before parsing; pass those characters through bound parameter values. Reads return at most 100 rows and 480 KiB. Writes have no automatic retry; an uncertain result is reported as unknown. Test mode suppresses writes before driver invocation.
 
@@ -31,8 +31,8 @@ Pushes to `main` and pull requests run the shared extension build workflow. The 
 After the versioned release commit is on `main`, publish by pushing its version tag:
 
 ```sh
-git tag v1.3.17
-git push origin v1.3.17
+git tag v1.3.18
+git push origin v1.3.18
 ```
 
 The release workflow runs the shared checks, builds the target archives and publishes the GitHub release and checksums. Do not move an existing tag. To rerun a release for an existing tag, dispatch the same workflow:

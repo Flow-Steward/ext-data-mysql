@@ -144,7 +144,7 @@ def test_previous_mysql_driver_is_below_the_reviewed_floor():
     baseline = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
     record = {
         "go_version": "go1.27.4",
-        "modules": {"github.com/go-sql-driver/mysql": "v1.10.1"},
+        "modules": {"github.com/go-sql-driver/mysql": "v1.10.2"},
         "module_gaps": [],
     }
     with pytest.raises(ValueError, match="module below security floor"):
