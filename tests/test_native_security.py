@@ -45,6 +45,8 @@ def test_dependency_downgrades_are_rejected(version):
     ("module", "old", "fixed"),
     [
         ("cloud.google.com/go/auth", "v0.24.4", "v0.24.5"),
+        ("github.com/go-sql-driver/mysql", "v1.10.2", "v1.11.0"),
+        ("github.com/golang-jwt/jwt/v5", "v5.3.1", "v5.4.0"),
         ("github.com/gorilla/websocket", "v1.5.3", "v1.5.4-0.20240701034025-d67f41855da4"),
         ("google.golang.org/api", "v0.316.0", "v0.317.0"),
     ],
@@ -138,14 +140,3 @@ def test_packager_rejects_hash_consistent_old_payload(tmp_path, target, monkeypa
 
     with pytest.raises(ValueError, match="reviewed native manifest"):
         load_script("package_extension").package_extension(fixture, target, tmp_path / "out")
-
-
-def test_previous_mysql_driver_is_below_the_reviewed_floor():
-    baseline = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
-    record = {
-        "go_version": "go1.27.4",
-        "modules": {"github.com/go-sql-driver/mysql": "v1.10.2"},
-        "module_gaps": [],
-    }
-    with pytest.raises(ValueError, match="module below security floor"):
-        native_security.check_floors(record, baseline)

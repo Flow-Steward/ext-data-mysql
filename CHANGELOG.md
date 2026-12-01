@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.19 - 2026-12-01
+
+- Rebuild both Linux native payloads with github.com/golang-jwt/jwt/v5 v5.4.0 for stricter JWT parsing and claims validation.
+
 ## 1.3.18 - 2026-11-30
 
 - Rebuild both Linux native payloads with github.com/go-sql-driver/mysql v1.11.0 for updated authentication and server packet validation.
