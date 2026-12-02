@@ -47,6 +47,7 @@ def test_dependency_downgrades_are_rejected(version):
         ("cloud.google.com/go/auth", "v0.24.4", "v0.24.5"),
         ("github.com/go-sql-driver/mysql", "v1.10.2", "v1.11.0"),
         ("github.com/golang-jwt/jwt/v5", "v5.3.1", "v5.4.0"),
+        ("github.com/googleapis/enterprise-certificate-proxy", "v0.3.25", "v0.3.26"),
         ("github.com/gorilla/websocket", "v1.5.3", "v1.5.4-0.20240701034025-d67f41855da4"),
         ("google.golang.org/api", "v0.316.0", "v0.317.0"),
     ],

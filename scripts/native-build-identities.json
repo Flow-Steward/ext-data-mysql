@@ -5,7 +5,7 @@
   "go_image": "golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0",
   "go.mod": "6552f255e7501cb8320a7a84f23562d4050d575bce75394aaf4ac4b8d679e3e6",
   "go.sum": "6f3f4391a8a97c4a3f5925bd6e30c021c0ce5de5dcf617d5fc7191d979f471b6",
-  "module_patch_sha256": "e1f4dcd684de828b5eef58efc8cd39cf839a9697628f2c7183f8b6aab0198fc8",
+  "module_patch_sha256": "39d7dd01309debea503df457562634ad9dcc282562b2273473d3caf1ef86e2b1",
   "profile_patch_sha256": "633a8c494bc01b2f9b8da00306246927b6b89d2ce78bf288269e53e8a60e5f84",
   "revision": 8,
   "go_image_role": "bootstrap",

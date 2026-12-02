@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.20 - 2026-12-02
+
+- Rebuild both Linux native payloads with github.com/googleapis/enterprise-certificate-proxy v0.3.26.
+
 ## 1.3.19 - 2026-12-01
 
 - Rebuild both Linux native payloads with github.com/golang-jwt/jwt/v5 v5.4.0 for stricter JWT parsing and claims validation.
