@@ -996,3 +996,16 @@ index fb711c2f3c11bfe1ee48ba57bfbcf2fdf2355799..33e95c4431e4f576ef8470baaad8416a
  modernc.org/ccgo/v4 v4.38.1 h1:wdxJVBuFT8JufZnnQyS6Bbz3NOWhViD0xJOGR96Bpd4=
  modernc.org/ccgo/v4 v4.38.1/go.mod h1:kOpEkJRbFwBvjUWwn4j1j9B7iFHbl1+orhgTMCDkDBk=
  modernc.org/fileutil v1.4.0 h1:j6ZzNTftVS054gi281TyLjHPp6CPHr2KCxEXjEbD6SM=
+diff --git a/internal/telemetry/telemetry.go b/internal/telemetry/telemetry.go
+index b6cb6f00a352b8ac99027439e8cb46eae0cd26c8..4f48326b2270dceeb4082b7889d4f48cc8bc9545 100644
+--- a/internal/telemetry/telemetry.go
++++ b/internal/telemetry/telemetry.go
+@@ -30,7 +30,7 @@ import (
+ 	"go.opentelemetry.io/otel/sdk/metric"
+ 	"go.opentelemetry.io/otel/sdk/resource"
+ 	tracesdk "go.opentelemetry.io/otel/sdk/trace"
+-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
++	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
+ 	"google.golang.org/api/option"
+ )
+ 
