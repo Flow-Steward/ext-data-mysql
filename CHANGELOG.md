@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.22 - 2026-12-05
+
+- Rebuild both Linux native payloads with OpenTelemetry contrib instrumentation and propagator updates and golang.org/x/crypto v0.60.0.
+
 ## 1.3.21 - 2026-12-04
 
 - Rebuild both Linux native payloads from pinned MCP Toolbox v1.19.0 with the approved profiles and driver bindings.
