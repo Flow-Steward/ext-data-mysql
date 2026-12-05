@@ -333,7 +333,7 @@ def _invoke_toolbox(
                 "params": {
                     "protocolVersion": "2025-06-18",
                     "capabilities": {},
-                    "clientInfo": {"name": EXTENSION_ID, "version": "1.3.21"},
+                    "clientInfo": {"name": EXTENSION_ID, "version": "1.3.22"},
                 },
             },
         )
