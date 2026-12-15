@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.23 - 2026-12-15
+
+- Rebuild both Linux native payloads from MCP Toolbox v1.20.0 with the checksum-verified Go 1.27.5 SDK.
+- Refresh the reviewed dependency pins for Go networking and crypto, OpenTelemetry protobufs, Google Cloud, and JWK handling.
+
 ## 1.3.22 - 2026-12-05
 
 - Rebuild both Linux native payloads with OpenTelemetry contrib instrumentation and propagator updates and golang.org/x/crypto v0.60.0.

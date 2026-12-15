@@ -32,7 +32,7 @@ def test_native_binary_security_floor(target):
 @pytest.mark.parametrize("version", ["v0.57.0", "v0.58.1-0.20261008181718-2f1f834330b2"])
 def test_dependency_downgrades_are_rejected(version):
     record = {
-        "go_version": "go1.27.4",
+        "go_version": "go1.27.5",
         "modules": {"golang.org/x/crypto": version},
         "module_gaps": [],
     }
@@ -44,10 +44,19 @@ def test_dependency_downgrades_are_rejected(version):
 @pytest.mark.parametrize(
     ("module", "old", "fixed"),
     [
-        ("cloud.google.com/go/auth", "v0.24.4", "v0.24.5"),
+        ("cloud.google.com/go/auth", "v0.24.5", "v0.24.7"),
         ("github.com/go-sql-driver/mysql", "v1.10.2", "v1.11.0"),
         ("github.com/golang-jwt/jwt/v5", "v5.3.1", "v5.4.0"),
         ("github.com/googleapis/enterprise-certificate-proxy", "v0.3.25", "v0.3.26"),
+        ("cloud.google.com/go/sql", "v0.7.0", "v0.8.0"),
+        ("github.com/MicahParks/jwkset", "v0.12.0", "v0.13.0"),
+        ("go.opentelemetry.io/proto/otlp", "v1.11.1", "v1.12.0"),
+        ("go.opentelemetry.io/proto/slim/otlp", "v1.11.1", "v1.12.0"),
+        ("golang.org/x/mod", "v0.43.0", "v0.44.0"),
+        ("golang.org/x/net", "v0.63.0", "v0.65.0"),
+        ("golang.org/x/sys", "v0.50.0", "v0.51.0"),
+        ("golang.org/x/text", "v0.44.0", "v0.45.0"),
+        ("google.golang.org/grpc", "v1.85.0", "v1.86.0"),
         (
             "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc",
             "v0.72.0",
@@ -59,7 +68,7 @@ def test_dependency_downgrades_are_rejected(version):
         ("go.opentelemetry.io/contrib/propagators/b3", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/contrib/propagators/jaeger", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/contrib/propagators/ot", "v1.47.0", "v1.48.0"),
-        ("golang.org/x/crypto", "v0.59.0", "v0.60.0"),
+        ("golang.org/x/crypto", "v0.60.0", "v0.61.0"),
         ("cloud.google.com/go/cloudsqlconn", "v1.27.1", "v1.27.2"),
         ("github.com/googleapis/gax-go/v2", "v2.27.0", "v2.27.1"),
         ("go.opentelemetry.io/otel", "v1.47.0", "v1.48.0"),
@@ -71,14 +80,14 @@ def test_dependency_downgrades_are_rejected(version):
         ("go.opentelemetry.io/otel/sdk", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/sdk/metric", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/trace", "v1.47.0", "v1.48.0"),
-        ("google.golang.org/genai", "v1.79.1", "v1.80.0"),
+        ("google.golang.org/genai", "v1.80.0", "v1.82.0"),
         ("github.com/gorilla/websocket", "v1.5.3", "v1.5.4-0.20240701034025-d67f41855da4"),
-        ("google.golang.org/api", "v0.316.0", "v0.317.0"),
+        ("google.golang.org/api", "v0.317.0", "v0.319.0"),
     ],
 )
 def test_previous_release_dependency_is_rejected(module, old, fixed):
     baseline = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
-    record = {"go_version": "go1.27.4", "modules": {module: old}, "module_gaps": []}
+    record = {"go_version": "go1.27.5", "modules": {module: old}, "module_gaps": []}
 
     with pytest.raises(ValueError, match="module below security floor"):
         native_security.check_floors(record, baseline)
@@ -88,13 +97,13 @@ def test_previous_release_dependency_is_rejected(module, old, fixed):
 
 
 def test_local_replacement_cannot_hide_a_dependency():
-    record = {"go_version": "go1.27.4", "modules": {}, "module_gaps": ["unversioned replacement"]}
+    record = {"go_version": "go1.27.5", "modules": {}, "module_gaps": ["unversioned replacement"]}
     baseline = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
     with pytest.raises(ValueError, match="unversioned native dependencies"):
         native_security.check_floors(record, baseline)
 
 
-@pytest.mark.parametrize("go_version", ["go1.27.0", "go1.27.1", "go1.27.3"])
+@pytest.mark.parametrize("go_version", ["go1.27.0", "go1.27.1", "go1.27.3", "go1.27.4"])
 def test_unreviewed_compiler_branch_is_rejected(go_version):
     baseline = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
     record = {"go_version": go_version, "modules": {}, "module_gaps": []}
@@ -124,7 +133,7 @@ def test_replacement_cannot_bypass_original_dependency_floor(tmp_path, path, ver
         + "\th1:replacement\n"
     )
     framed = native_security.START + text.encode() + native_security.END
-    compiler = b"go1.27.4"
+    compiler = b"go1.27.5"
     blob = native_security.MAGIC + bytes([8, 2]) + bytes(16)
     blob += bytes([len(compiler)]) + compiler + bytes([len(framed)]) + framed
     payload = bytearray(256)
