@@ -80,7 +80,7 @@ def test_dependency_downgrades_are_rejected(version):
         ("go.opentelemetry.io/otel/sdk", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/sdk/metric", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/trace", "v1.47.0", "v1.48.0"),
-        ("google.golang.org/genai", "v1.82.0", "v1.83.0"),
+        ("google.golang.org/genai", "v1.83.0", "v1.85.0"),
         ("github.com/gorilla/websocket", "v1.5.3", "v1.5.4-0.20240701034025-d67f41855da4"),
         ("google.golang.org/api", "v0.317.0", "v0.319.0"),
     ],
