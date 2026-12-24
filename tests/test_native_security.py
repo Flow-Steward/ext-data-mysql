@@ -69,7 +69,7 @@ def test_dependency_downgrades_are_rejected(version):
         ("go.opentelemetry.io/contrib/propagators/jaeger", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/contrib/propagators/ot", "v1.47.0", "v1.48.0"),
         ("golang.org/x/crypto", "v0.61.0", "v0.62.0"),
-        ("cloud.google.com/go/cloudsqlconn", "v1.27.2", "v1.27.3"),
+        ("cloud.google.com/go/cloudsqlconn", "v1.27.3", "v1.27.4"),
         ("github.com/googleapis/gax-go/v2", "v2.27.0", "v2.27.1"),
         ("go.opentelemetry.io/otel", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp", "v1.47.0", "v1.48.0"),
