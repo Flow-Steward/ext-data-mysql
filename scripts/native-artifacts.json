@@ -1,15 +1,15 @@
 {
   "files": {
-    "SHA256SUMS": "18b49964efd3481a1e801c1c1770e5b190b41ae91ecf693627a6f3beb771ae0b",
-    "bin/linux-amd64/toolbox": "dbe2f4fef7ad1b3905b220df41a77bbd9241b7016c5d5a940fc49a336d051889",
-    "bin/linux-arm64/toolbox": "0d64bc717d013a35a486b105e71a80530e20c4b0a8b725d069b17a6c20c4f214",
+    "SHA256SUMS": "6d32df9226e0d872490d453be29bb31cf4859d9df9310ae8f42747054df8c0e9",
+    "bin/linux-amd64/toolbox": "9a4649047e292a8b7de8bc091ab1dabae0e10a1164c4cc16950609290186b92e",
+    "bin/linux-arm64/toolbox": "502a7f71348878b6a2800a1ba11d730d91c2e15f4440e5b20395e8f450b55ee9",
     "packages.txt": "1788a6809e2ae7aa52853c5f121ba56dd137129f7a3668f8802425caa8d1dad4",
     "scripts/go-toolchain-selected.json": "5d8692fe6919d9da9662f66e1af5a084935632dd67c5ef3443821e88a55ef0eb",
-    "toolbox-provenance.json": "d0ddae32ea137d52674b15f486e184846f995c225e39ccda1e0fabed5313fcfe"
+    "toolbox-provenance.json": "7ba4ff9e7f3df817acf77bd2c7e1cbab4da5b3e5e351785555faa4b63747c2ee"
   },
   "source": {
-    "git_commit": "f0ed5074ad5aa1148483d26ec6200df0f833dd5e",
-    "workflow_run": "https://github.com/Flow-Steward/ext-data-mysql/actions/runs/51555671749",
-    "workflow_artifact_sha256": "8f66e514b84385610ca56283ce6a0f6801c5f4f9e4f52281fcb587a854bcf298"
+    "git_commit": "7277f2869b6a611ba054e01937461de353f19543",
+    "workflow_run": "https://github.com/Flow-Steward/ext-data-mysql/actions/runs/52559772221",
+    "workflow_artifact_sha256": "961e344beec9cec68afaf6f407f0020cff52f77f0855f90a82dd62545f15bfdc"
   }
 }
